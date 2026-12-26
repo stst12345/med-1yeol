@@ -410,6 +410,8 @@
     });
     const navHome = $('#nav-home');
     if (navHome) navHome.classList.toggle('is-active', name === 'list');
+    // 상세 화면의 중간 인아티클 광고는 화면이 보이는 상태에서만 ins를 만들고 push한다.
+    if (name === 'detail') renderAdSlots();
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   }
 
@@ -876,10 +878,14 @@
 
   function renderAdSlots() {
     const ads = (state.config && state.config.adsense) || {};
+    const detailView = document.getElementById('view-detail');
     $$('[data-med-ad]').forEach((wrap) => {
       const key = wrap.getAttribute('data-med-ad');
       const slot = ads.slots && ads.slots[key] ? String(ads.slots[key]) : '';
       const placeholder = wrap.querySelector('[data-ad-placeholder]');
+      // 중간 인아티클은 상세 화면이 보이기 전에 push하면 크기 0으로 처리돼 광고가 뜨지 않으므로,
+      // 상세 화면이 열렸을 때(showView('detail')) 다시 불려 생성·push된다.
+      if (key === 'mid' && detailView && detailView.hidden) return;
       if (ads.enabled && slot) {
         if (placeholder) placeholder.hidden = true;
         if (!wrap.querySelector('ins.adsbygoogle')) {
