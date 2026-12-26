@@ -1,0 +1,12 @@
+name = "med-1yeol"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "public"
+
+# Cloudflare D1 바인딩 — 계정의 D1 무료 슬롯(10개)이 가득 차 있어 kw-analyzer-db 안에 med_ 프리픽스 테이블로 저장한다.
+[[d1_databases]]
+binding = "DB"
+database_name = "kw-analyzer-db"
+database_id = "8a6e999e-562d-4610-a96b-cf30a855a3e4"
+
+[vars]
+# 공개 vars 없음. 관리자 비밀번호는 Pages secret MED_ADMIN_PASSWORD (배포 시 보안 입력 카드로 받아 등록).

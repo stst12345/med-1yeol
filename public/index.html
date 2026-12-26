@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>병원비노트 — 익명 병원비·치료비 공유 | 진료과별 평균 병원비</title>
+  <meta name="description" content="어디가 아파서 병원에 갔는데 얼마가 나왔는지, 병원 이름 없이 익명으로 나누는 병원비·치료 정보 공유 커뮤니티. 진료과별 평균·최저·최고 본인부담금을 실시간으로 확인하고 5초 만에 내 병원비를 기록하세요.">
+  <link rel="canonical" href="https://med.1yeol.com/">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-3132562341790872">
+  <meta name="theme-color" content="#0d9488">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="병원비노트">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="병원비노트 — 익명 병원비·치료비 공유">
+  <meta property="og:description" content="병원 갔다 오면 얼마 나왔는지 — 병원 이름 없이 진료과·지역·비용만 익명으로 나누는 곳. 진료과별 평균 병원비를 한눈에 확인하세요.">
+  <meta property="og:url" content="https://med.1yeol.com/">
+  <meta property="og:image" content="https://med.1yeol.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="병원비노트 — 익명 병원비·치료비 공유">
+  <meta name="twitter:description" content="병원 갔다 오면 얼마 나왔는지 — 병원 이름 없이 진료과·지역·비용만 익명으로 나눠요.">
+  <meta name="twitter:image" content="https://med.1yeol.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css?v=20261226-1">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3132562341790872" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"병원비노트","alternateName":"병원비노트 — 익명 병원비·치료비 공유","url":"https://med.1yeol.com/","description":"어디가 아파서 병원에 갔는데 얼마가 나왔는지, 병원 이름 없이 익명으로 나누는 병원비·치료 정보 공유 커뮤니티.","inLanguage":"ko","publisher":{"@type":"Organization","name":"병원비노트","url":"https://med.1yeol.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"병원비노트는 어떤 곳인가요?","acceptedAnswer":{"@type":"Answer","text":"어디가 아파서 병원에 갔는데 얼마가 나왔는지, 진료과·지역·본인부담금만 익명으로 기록하고 비교하는 병원비·치료 정보 공유 커뮤니티입니다. 병원명·원장명·주소·전화번호는 쓰지 않습니다."}},{"@type":"Question","name":"어떤 비용을 남기나요?","acceptedAnswer":{"@type":"Answer","text":"진료과, 시·도 지역, 증상이나 진료명, 짧은 치료 요약, 본인부담금(원), 급여·비급여 구분, 실손보험 청구 여부를 남깁니다. 대한민국 원화 기준 참고용 금액입니다."}},{"@type":"Question","name":"병원 이름을 꼭 빼야 하나요?","acceptedAnswer":{"@type":"Answer","text":"네. 병원명·원장명·상세 주소·전화번호·링크는 자동으로 차단됩니다. 특정 병원을 평가하거나 비방하지 않고, 서로에게 도움이 되는 비용과 치료 정보만 나눠요."}}]}</script>
+  <script src="/app.js?v=20261226-1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/" aria-label="병원비노트 홈">
+        <span class="brand-logo" aria-hidden="true">🏥</span>
+        <span class="brand-text"><strong>병원비노트</strong><small>익명 병원비·치료 공유</small></span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="#/" class="nav-link" id="nav-home">기록 목록</a>
+        <button id="btn-write" class="btn btn-primary" type="button">✏️ 기록하기</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <main id="main" class="main-col">
+      <p class="safety-note">🛡️ <strong>병원명·원장명·정확한 위치는 쓰지 말아 주세요. 단순 비용·치료 정보만 나눠요.</strong> 가입 없이 익명으로 기록합니다.</p>
+
+
+      <!-- ── 목록 화면 ── -->
+      <section id="view-list" class="view" aria-label="병원비 기록 목록">
+        <div class="hero">
+          <h1 class="hero-title">병원 갔다 오면,<br>얼마 나왔는지 남겨 주세요</h1>
+          <p class="hero-sub">어디가 아파서 갔는데 얼마가 나왔는지 — <strong>병원 이름 없이</strong> 진료과·지역·비용만 익명으로 나누는 곳이에요.</p>
+          <div class="hero-actions">
+            <button id="btn-write-hero" class="btn btn-primary btn-lg" type="button">✏️ 내 병원비 기록하기 (5초)</button>
+          </div>
+          <p class="hero-stats" id="hero-stats">기록을 불러오는 중…</p>
+        </div>
+
+        <section class="summary-section" aria-labelledby="summary-title">
+          <div class="section-head">
+            <h2 id="summary-title" class="section-title">📊 진료과별 본인부담금 한눈에</h2>
+            <p class="section-sub">지금까지 남긴 기록을 실시간으로 모은 평균·최저·최고 금액이에요 (참고용)</p>
+          </div>
+          <div id="dept-cards" class="dept-cards" aria-live="polite"></div>
+        </section>
+
+        <!-- 상단 디스플레이 광고 슬롯 (플레이스홀더: 배포 후 발급한 data-ad-slot으로 교체) -->
+        <aside class="ad-wrap ad-top" id="ad-top" aria-label="광고">
+          <span class="ad-label">광고</span>
+          <div class="ad-reserve" data-med-ad="top">
+            <div class="ad-slot-placeholder" data-ad-placeholder="top" hidden>광고 영역</div>
+          </div>
+        </aside>
+
+        <section class="list-section" aria-labelledby="list-title">
+          <div class="section-head">
+            <h2 id="list-title" class="section-title">최근 기록</h2>
+            <p class="section-sub" id="board-stats"></p>
+          </div>
+
+          <div class="filters">
+            <div class="chip-row" id="dept-chips" role="group" aria-label="진료과 필터"></div>
+            <div class="filters-row">
+              <label class="sr-only" for="filter-region">지역</label>
+              <select id="filter-region"></select>
+              <label class="sr-only" for="filter-costtype">급여 구분</label>
+              <select id="filter-costtype"></select>
+              <label class="sr-only" for="filter-insurance">실손보험</label>
+              <select id="filter-insurance"></select>
+              <label class="sr-only" for="filter-sort">정렬</label>
+              <select id="filter-sort">
+                <option value="recent">최신순</option>
+                <option value="helpful">도움됐어요순</option>
+                <option value="cost_high">금액 높은순</option>
+                <option value="cost_low">금액 낮은순</option>
+              </select>
+            </div>
+            <form id="search-form" class="search-row" role="search" autocomplete="off">
+              <label class="sr-only" for="search-input">기록 검색</label>
+              <input id="search-input" type="search" maxlength="40" placeholder="증상·치료 검색 (예: 스케일링, 도수치료, MRI)" enterkeyhint="search">
+              <button type="submit" class="btn">검색</button>
+            </form>
+          </div>
+
+          <div id="list-error" class="banner banner-error" role="alert" hidden></div>
+          <ul id="post-list" class="post-list" aria-live="polite"></ul>
+          <div id="list-empty" class="empty" hidden>조건에 맞는 기록이 없어요. 첫 기록을 남겨 보세요!</div>
+          <nav id="pagination" class="pagination" aria-label="페이지 이동"></nav>
+        </section>
+
+        <section class="guide-section" aria-labelledby="guide-title">
+          <h2 id="guide-title">이렇게 남겨 주세요</h2>
+          <div class="guide-steps">
+            <div class="guide-step"><strong>1. 어디가 아팠나요?</strong><span>진료과와 증상·진료명만 적어요. 예) 치과 · 사랑니 발치</span></div>
+            <div class="guide-step"><strong>2. 얼마 나왔나요?</strong><span>본인부담금(내가 낸 금액)과 급여·비급여, 실손 청구 여부를 골라요.</span></div>
+            <div class="guide-step"><strong>3. 병원 이름은 빼요</strong><span>병원명·원장명·주소·전화번호는 자동으로 차단돼요.</span></div>
+          </div>
+          <ul class="guide-rules">
+            <li>병원명·원장명·약국명·상세 주소·전화번호·링크는 쓸 수 없어요.</li>
+            <li>서로에게 도움이 되는 비용·치료 경험만 나눠 주세요. 특정 병원을 비방하지 않아요.</li>
+            <li>신고 3회가 누적된 기록·댓글은 자동으로 가려져요.</li>
+            <li>이곳의 기록은 참고용이며, 진단·치료는 의료진과 상담하세요.</li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- ── 상세 화면 ── -->
+      <section id="view-detail" class="view" aria-label="기록 상세" hidden>
+        <button id="btn-back" class="btn btn-ghost" type="button">← 목록으로</button>
+        <div id="detail-error" class="banner banner-error" role="alert" hidden></div>
+        <article id="post-article" class="detail-card"></article>
+
+        <!-- 본문 중간 인아티클 광고 슬롯 (플레이스홀더: 배포 후 발급한 data-ad-slot으로 교체) -->
+        <aside class="ad-wrap ad-mid" id="ad-mid" aria-label="광고">
+          <span class="ad-label">광고</span>
+          <div class="ad-reserve" data-med-ad="mid">
+            <div class="ad-slot-placeholder" data-ad-placeholder="mid" hidden>광고 영역</div>
+          </div>
+        </aside>
+
+        <section id="comments-section" class="comments-section" aria-label="댓글">
+          <div class="comments-head">
+            <h2 class="comments-title">💬 댓글 <span id="comment-count">0</span></h2>
+            <p class="comments-hint">병원명·연락처·욕설이 담긴 댓글은 신고해 주세요. 신고 3회 누적 시 자동으로 가려집니다.</p>
+          </div>
+          <ul id="comment-list" class="comment-list"></ul>
+          <p id="comment-empty" class="empty" hidden>아직 댓글이 없어요. 경험을 나눠 주세요.</p>
+
+          <form id="comment-form" class="comment-form" autocomplete="off">
+            <h3 class="form-title" style="margin:0 0 8px;font-size:15px;">댓글 쓰기</h3>
+            <div class="form-row form-row-2">
+              <div class="field">
+                <label for="c-nickname">닉네임 <span class="field-hint">비우면 익명</span></label>
+                <input id="c-nickname" name="nickname" type="text" maxlength="12" placeholder="익명">
+              </div>
+              <div class="field">
+                <label for="c-password">삭제 비밀번호 (숫자 4자리)</label>
+                <input id="c-password" name="password" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="0000" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="c-body">댓글 내용 <span class="field-hint">병원명·연락처 금지</span></label>
+              <textarea id="c-body" name="body" rows="3" maxlength="300" placeholder="비용이나 치료 경험에 대해 도움이 되는 말을 남겨 주세요." required></textarea>
+            </div>
+            <input class="hp-field" id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="form-actions">
+              <span class="form-error" id="comment-error" role="alert"></span>
+              <button type="submit" class="btn btn-primary" id="btn-submit-comment">댓글 등록</button>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <!-- ── 기록 작성 화면 ── -->
+      <section id="view-write" class="view" aria-label="병원비 기록하기" hidden>
+        <button id="btn-write-cancel" class="btn btn-ghost" type="button">← 목록으로</button>
+        <div class="write-card">
+          <h2 class="write-title">✏️ 내 병원비 기록하기</h2>
+          <p class="write-note">🛡️ <strong>병원명·원장명·정확한 위치는 쓰지 말아 주세요.</strong> 단순 비용·치료 정보만 나눠요. 가입 없이 <strong>익명</strong>으로 기록되고, 병원을 알 수 있는 표현·전화번호·주소·링크는 자동으로 차단됩니다.</p>
+          <form id="write-form" autocomplete="off" novalidate>
+            <div class="form-row form-row-2">
+              <div class="field">
+                <label for="w-region">지역 <span class="field-hint">시·도까지만</span></label>
+                <select id="w-region" name="region" required></select>
+              </div>
+              <div class="field">
+                <label for="w-dept">진료과</label>
+                <select id="w-dept" name="dept" required></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="w-symptom">증상·진료명 <span class="field-hint">2~50자 · 예) 사랑니 발치, 독감 검사, 도수치료</span></label>
+              <input id="w-symptom" name="symptom" type="text" maxlength="50" placeholder="예) 스케일링 + 충치 1개" required>
+            </div>
+            <div class="field">
+              <label for="w-treatment">치료·처치 요약 <span class="field-hint">5~300자 · 병원 이름 없이</span></label>
+              <textarea id="w-treatment" name="treatment" rows="4" maxlength="300" placeholder="예) 1년 만에 스케일링 받고 앞니 충치 레진 때웠어요. 스케일링은 급여, 레진은 비급여였어요." required></textarea>
+            </div>
+            <div class="form-row form-row-3">
+              <div class="field">
+                <label for="w-cost">본인부담금 (내가 낸 금액)</label>
+                <div class="cost-input-wrap">
+                  <input id="w-cost" name="cost" type="text" inputmode="numeric" maxlength="11" placeholder="0" required>
+                  <span class="won" aria-hidden="true">원</span>
+                </div>
+                <div class="cost-preview" id="cost-preview" aria-live="polite"></div>
+                <div class="cost-quick" aria-label="금액 빠른 입력">
+                  <button type="button" data-cost="5000">5천</button>
+                  <button type="button" data-cost="10000">1만</button>
+                  <button type="button" data-cost="30000">3만</button>
+                  <button type="button" data-cost="50000">5만</button>
+                  <button type="button" data-cost="100000">10만</button>
+                  <button type="button" data-cost="300000">30만</button>
+                  <button type="button" data-cost="500000">50만</button>
+                  <button type="button" data-cost="1000000">100만</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>급여 구분</label>
+                <div class="segmented" id="w-costtype" role="radiogroup" aria-label="급여 구분">
+                  <label><input type="radio" name="costType" value="covered" checked> 급여</label>
+                  <label><input type="radio" name="costType" value="noncovered"> 비급여</label>
+                  <label><input type="radio" name="costType" value="mixed"> 혼합</label>
+                </div>
+              </div>
+              <div class="field">
+                <label>실손보험</label>
+                <div class="segmented" id="w-insurance" role="radiogroup" aria-label="실손보험">
+                  <label><input type="radio" name="insurance" value="claimed"> 청구함</label>
+                  <label><input type="radio" name="insurance" value="not_claimed"> 미청구</label>
+                  <label><input type="radio" name="insurance" value="none" checked> 미가입</label>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="w-memo">한줄 메모 <span class="field-hint">선택 · 400자 이하</span></label>
+              <textarea id="w-memo" name="memo" rows="2" maxlength="400" placeholder="예) 도수치료는 전액 비급여였어요"></textarea>
+            </div>
+            <div class="form-row form-row-2">
+              <div class="field">
+                <label for="w-nickname">닉네임 <span class="field-hint">선택 · 비우면 익명</span></label>
+                <input id="w-nickname" name="nickname" type="text" maxlength="12" placeholder="익명">
+              </div>
+              <div class="field">
+                <label for="w-password">삭제 비밀번호 (숫자 4자리)</label>
+                <input id="w-password" name="password" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="0000" required>
+              </div>
+            </div>
+            <div id="write-filter-warn" class="filter-warn" role="alert" hidden></div>
+            <input class="hp-field" id="w-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="form-actions">
+              <span class="form-error" id="write-error" role="alert"></span>
+              <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-post">기록 남기기</button>
+            </div>
+            <p class="form-disclaimer">이곳의 기록은 참고용 비용·치료 경험 공유이며 의학적 진단이나 처방을 대신하지 않습니다.</p>
+          </form>
+        </div>
+      </section>
+
+      <!-- 하단 멀티플렉스 광고 슬롯 (플레이스홀더: 배포 후 발급한 data-ad-slot으로 교체) -->
+      <aside class="ad-wrap ad-bottom" id="ad-bottom" aria-label="광고">
+        <span class="ad-label">광고</span>
+        <div class="ad-reserve" data-med-ad="bottom">
+          <div class="ad-slot-placeholder" data-ad-placeholder="bottom" hidden>광고 영역</div>
+        </div>
+      </aside>
+
+      <p class="disclaimer-fixed">ℹ️ 이곳의 기록은 참고용 비용·치료 경험 공유이며 의학적 진단이나 처방을 대신하지 않습니다. 작성한 금액은 개인의 실제 본인부담금으로 병원·시술 내용에 따라 달라질 수 있어요.</p>
+    </main>
+
+    <aside class="side-col" aria-label="이용 안내">
+      <section class="widget">
+        <h2 class="widget-title">📌 병원비노트 규칙</h2>
+        <ul class="rules">
+          <li>병원명·원장명·약국명·상세 주소·전화번호는 쓰지 않아요.</li>
+          <li>진료과·지역(시·도)·증상·비용만 익명으로 나눠요.</li>
+          <li>급여·비급여, 실손 청구 여부를 함께 적으면 더 도움이 돼요.</li>
+          <li>신고 3회 누적된 기록·댓글은 자동으로 가려집니다.</li>
+          <li>익명 댓글도 4자리 비밀번호로 직접 삭제할 수 있어요.</li>
+        </ul>
+      </section>
+      <section class="widget">
+        <h2 class="widget-title">🧾 함께 보면 좋은 곳</h2>
+        <ul class="widget-links">
+          <li><a href="https://krfinanceman.com" target="_blank" rel="noopener">krfinanceman.com<small>금융·절세·보험 가이드</small></a></li>
+          <li><a href="https://welfare.1yeol.com" target="_blank" rel="noopener">welfare.1yeol.com<small>지원금·복지 찾기</small></a></li>
+          <li><a href="https://tax.1yeol.com" target="_blank" rel="noopener">tax.1yeol.com<small>연말정산·의료비 공제 계산</small></a></li>
+          <li><a href="https://biz.1yeol.com" target="_blank" rel="noopener">biz.1yeol.com<small>사업자 진위 조회</small></a></li>
+        </ul>
+      </section>
+      <section class="disclaimer-box" aria-label="의료 면책 안내">
+        ⚕️ <strong>의료 면책 안내</strong><br>이곳의 기록은 참고용 비용·치료 경험 공유이며 의학적 진단이나 처방을 대신하지 않습니다. 증상이나 치료가 고민될 땐 가까운 의료기관에서 진료받으세요.
+      </section>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">🏥 병원비노트 — 익명 병원비·치료 정보 공유</p>
+      <p class="footer-note">이곳의 기록은 참고용 비용·치료 경험 공유이며 의학적 진단이나 처방을 대신하지 않습니다. 게시글은 작성자의 개인 경험이며, 회원가입·실명 인증이 없는 익명 게시판입니다. 병원명·원장명·연락처 등 개인정보는 입력하지 마세요.</p>
+      <nav class="footer-nav" aria-label="하단 메뉴">
+        <a href="#/">기록 목록</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/admin" rel="nofollow">관리자</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- 공용 모달: 비밀번호 확인 / 신고 / 삭제 -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="닫기">✕</button>
+      <h3 id="modal-title" class="modal-title"></h3>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-actions">
+        <span id="modal-error" class="form-error" role="alert"></span>
+        <button id="modal-cancel" class="btn btn-ghost" type="button">취소</button>
+        <button id="modal-confirm" class="btn btn-primary" type="button">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
